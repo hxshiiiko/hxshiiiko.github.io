@@ -1,0 +1,458 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #6d28d9;
+    --accent-soft: rgba(109, 40, 217, 0.08);
+    --gradient-1: rgba(109, 40, 217, 0.07);
+    --gradient-2: rgba(0, 0, 0, 0.04);
+    --bg: #ffffff;
+    --bg-secondary: #f7f7f8;
+    --bg-tertiary: #efeff1;
+    --bg-quaternary: #e4e4e7;
+    --text: #09090b;
+    --text-secondary: #3f3f46;
+    --text-tertiary: #8b8b96;
+    --hover-bg: #e4e4e7;
+    --border: #e4e4e7;
+
+    /* Fluid typography scale */
+    --font-size-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+    --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --font-size-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+    --font-size-xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+    --font-size-2xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+    --font-size-3xl: clamp(3rem, 2rem + 5vw, 5rem);
+}
+
+
+.dark {
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.1);
+    --gradient-1: rgba(167, 139, 250, 0.09);
+    --gradient-2: rgba(255, 255, 255, 0.03);
+    --bg: #0a0a0b;
+    --bg-secondary: #111113;
+    --bg-tertiary: #18181b;
+    --bg-quaternary: #202024;
+    --text: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-tertiary: #71717a;
+    --hover-bg: #232327;
+    --border: #26262b;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+option {
+    font-family: 'Onest', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-feature-settings: 'ss02' 1;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+}
+
+html {
+    transition: background-color 0.3s ease;
+    scroll-behavior: smooth;
+    color-scheme: light dark;
+    scrollbar-color: var(--text) transparent;
+    scrollbar-width: thin;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+}
+
+::selection {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 3vw, 3rem);
+    color: var(--text);
+    border: solid 1px var(--border);
+    justify-content: center;
+}
+
+section h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+section h2 svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+
+.app {
+    min-height: 100vh;
+    padding: 2rem;
+    transition: padding 0.3s ease;
+}
+
+.container {
+    max-width: 900px;
+    min-height: 91dvh;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    transition: max-width 0.3s ease;
+}
+
+
+.app.full-width-app {
+    padding: 0;
+}
+
+
+.container.full-width-container {
+    max-width: 100%;
+    margin: 0;
+}
+
+button svg {
+    vertical-align: middle;
+}
+
+
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .app {
+        padding: 5rem 0.5rem 0.5rem;
+    }
+
+    .main-content {
+        gap: 1rem;
+    }
+
+    section {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .app {
+        padding: 4rem 0.5rem 4rem;
+        /* Less top padding on mobile, bottom padding for BottomBar */
+    }
+
+    .container {
+        gap: 1rem;
+    }
+
+    .main-content {
+        gap: 1rem;
+    }
+}
+
+
+@keyframes ripple-animation {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+.slide-enter-active {
+    transition: all 0.4s ease-out;
+}
+
+.slide-leave-active {
+    transition: all 0.3s ease-in;
+}
+
+.slide-enter-from {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+.slide-leave-to {
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+.slide-move {
+    transition: transform 0.4s ease-out;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .ripple-effect {
+        display: none;
+    }
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+
+mark {
+    position: relative;
+    background: transparent;
+    color: var(--text);
+    padding: 0 2px;
+    z-index: 0;
+}
+
+mark::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5em;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    corner-shape: superellipse(1.3);
+    transform: rotate(0deg) scaleX(0);
+    transform-origin: left center;
+    z-index: -1;
+    transition: transform 0.6s ease;
+    translate: 0 -50%;
+}
+
+mark.animate::before {
+    transform: rotate(-2deg) scaleX(1);
+}
+
+
+body[style*="grayscale"] {
+    transition: filter 0.5s ease;
+}
+
+body[style*="blur"] {
+    transition: filter 0.5s ease;
+}
+
+body[style*="contrast"] {
+    transition: filter 0.5s ease;
+}
+
+
+@media (max-width: 768px) {
+    .notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        transform: translateY(-100%);
+    }
+
+    .notification.show {
+        transform: translateY(0);
+    }
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+::view-transition-group(root) {
+
+    animation-duration: 0.5s;
+}
+
+::view-transition-group(top-bar) {
+    z-index: 100000;
+    animation: none;
+}
+
+
+::view-transition-group(project-bg-*),
+::view-transition-group(project-title-*),
+::view-transition-group(project-logo-*) {
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+    animation-duration: 0.6s;
+}
+
+/* 
+  Опционально: заставляем текст заголовка морфиться плавнее, 
+  избегая резких скачков ширины 
+*/
+::view-transition-old(project-title-*),
+::view-transition-new(project-title-*) {
+    width: 100%;
+}
+
+::view-transition-old(root) {
+    animation: 0.3s ease-out both fade-out;
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    animation: 0.5s ease-in both fade-in, 0.5s ease-in both ripple-effect;
+    z-index: 9999;
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ripple-effect {
+    from {
+        clip-path: circle(0 at var(--ripple-x, 50%) var(--ripple-y, 50%));
+    }
+
+    to {
+        clip-path: circle(var(--ripple-radius, 100%) at var(--ripple-x, 50%) var(--ripple-y, 50%));
+    }
+}
+
+/* Skip to content link */
+.skip-to-content {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--bg);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0 0 12px 12px;
+    z-index: 100001;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.3s ease;
+}
+
+.skip-to-content:focus {
+    top: 0;
+}
+
+/* Screen reader only class for live regions */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* WCAG 2.5.5: Target Size (Enhanced) - 44x44px minimum */
+@media (pointer: coarse) {
+
+    /* Touch devices */
+    button,
+    a,
+    [role="button"],
+    input[type="checkbox"],
+    input[type="radio"],
+    select,
+    summary {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* Ensure proper spacing between touch targets */
+    .nav-pill,
+    .nav-btn,
+    .social-mini-btn,
+    .main-btn,
+    .expand-button,
+    .lang-btn-minimal,
+    .theme-btn-minimal {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* TopBar mobile adjustments */
+    @media (max-width: 640px) {
+        .nav-pill {
+            padding: 0.75rem;
+        }
+    }
+}
+
+/* Additional touch-friendly styles */
+
+/* Ensure all interactive elements are accessible */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.page-bg {
+    display: none;
+}

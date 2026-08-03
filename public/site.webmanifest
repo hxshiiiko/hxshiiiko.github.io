@@ -1,0 +1,21 @@
+{
+	"name": "reze - Frontend Developer & Designer",
+	"short_name": "reze",
+	"description": "Frontend разработчик и дизайнер. Создаю современные веб-приложения с фокусом на UX/UI и производительность.",
+	"icons": [
+		{
+			"src": "/logoaura.png",
+			"sizes": "any",
+			"type": "image/png",
+			"purpose": "any"
+		}
+	],
+	"theme_color": "#667eea",
+	"background_color": "#ffffff",
+	"display": "standalone",
+	"start_url": "/",
+	"scope": "/",
+	"orientation": "portrait-primary",
+	"categories": ["portfolio", "developer", "design"],
+	"lang": "ru-RU"
+}
